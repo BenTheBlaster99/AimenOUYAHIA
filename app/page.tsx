@@ -82,16 +82,31 @@ export default function Home() {
   ];
   const projects = [
     {
-      title: "Byte Flow – Hotel Landing Pages",
-      role: "Frontend & Deployment",
-      desc:
-        "Designed and built custom hotel landing pages, tailored per brand and conversion goals.",
+      title: "Byte Flow – Hotel Landing System",
+      role: "UI Systems & Deployment",
+      context:
+        "A hotel marketing company needed customized landing pages for multiple hotel brands, each with distinct branding, layouts, and content blocks.",
+      problem: [
+        "Inconsistent pages made the brand experience feel fragmented.",
+        "Manual updates slowed new hotel launches and made scaling difficult.",
+        "Duplicated adjustments created ongoing maintenance friction.",
+      ],
+      decisions: [
+        "Rebuilt the landing system with reusable Laravel template components.",
+        "Standardized the internal layout structure while preserving brand uniqueness.",
+        "Improved responsive behavior, content block reusability, and layout consistency.",
+        "Streamlined deployment with Docker + Nginx.",
+      ],
+      impact: [
+        "Faster deployment of new hotel pages.",
+        "Reduced maintenance overhead and rework.",
+        "Cleaner frontend-backend integration with consistent UI delivery.",
+        "More professional, consistent brand presentation.",
+      ],
+      outcome: "Faster launches with consistent brand presentation.",
       tags: ["React.js", "Nginx", "Docker", "CI/CD"],
-      impact:
-        "Delivered multiple production-ready landing pages with lightweight deployment automation.",
       accent: "from-emerald-400/70 via-teal-400/70 to-cyan-400/70",
-      badge:
-        "border-emerald-100 bg-emerald-50 text-emerald-700",
+      badge: "border-emerald-100 bg-emerald-50 text-emerald-700",
       gallery: [
         {
           src: "/content/ByteFlow%20-%20landing%20pages/0.png",
@@ -142,37 +157,27 @@ export default function Home() {
       ],
     },
     {
-      title: "GoGift Platform",
-      role: "Full Stack Developer",
-      desc:
-        "Gift management platform to create, track, and administer digital gifts with an internal admin interface.",
-      tags: ["Vue.js", "Capacitor", "Laravel", "Filament", "MySQL"],
-      impact:
-        "Built admin tooling and stabilized core APIs for reliable gift workflows.",
-      accent: "from-violet-400/70 via-fuchsia-400/70 to-rose-400/70",
-      badge: "border-violet-100 bg-violet-50 text-violet-700",
-      gallery: [
-        { src: "/content/GoGift/1.png", alt: "GoGift admin dashboard" },
-        { src: "/content/GoGift/2.png", alt: "GoGift user management" },
-        { src: "/content/GoGift/3.png", alt: "GoGift gift creation flow" },
-        { src: "/content/GoGift/4.png", alt: "GoGift analytics view" },
-        { src: "/content/GoGift/5.png", alt: "GoGift rewards overview" },
-        { src: "/content/GoGift/6.png", alt: "GoGift settings page" },
+      title: "Dagger – Ecommerce System",
+      role: "UI-Focused Full Stack",
+      context: "A clothing brand handled orders manually through messages and DMs.",
+      problem: [
+        "Manual processing caused lost orders and slow customer responses.",
+        "No structured inventory tracking or order history.",
+        "There was no automation layer to support growth.",
       ],
-      images: [
-        { src: "/content/GoGift/1.png", alt: "GoGift admin dashboard" },
-        { src: "/content/GoGift/2.png", alt: "GoGift user management" },
-        { src: "/content/GoGift/3.png", alt: "GoGift gift creation flow" },
-        { src: "/content/GoGift/4.png", alt: "GoGift analytics view" },
+      decisions: [
+        "Built a Next.js ecommerce system with a Supabase-backed CMS.",
+        "Delivered a product catalog and structured checkout flow.",
+        "Persisted orders in the database with automated email notifications.",
+        "Added admin-side order visibility for operational control.",
       ],
-    },
-    {
-      title: "Dagger – Ecommerce Brand Website",
-      role: "Full Stack",
-      desc:
-        "E-commerce storefront with product catalog, checkout flow, and a Supabase-backed CMS.",
+      impact: [
+        "Replaced DM-based selling with a structured storefront.",
+        "Centralized order tracking and history.",
+        "Reduced response time and enabled scalable order management.",
+      ],
+      outcome: "Moved sales from DMs to a scalable ecommerce flow.",
       tags: ["Next.js", "Supabase"],
-      impact: "Implemented clean purchase flows with reliable data handling.",
       accent: "from-amber-400/70 via-orange-400/70 to-rose-400/70",
       badge: "border-amber-100 bg-amber-50 text-amber-700",
       gallery: [
@@ -186,6 +191,40 @@ export default function Home() {
         { src: "/content/dagger/2.png", alt: "Dagger product grid" },
         { src: "/content/dagger/3.png", alt: "Dagger product detail" },
         { src: "/content/dagger/4.png", alt: "Dagger checkout view" },
+      ],
+    },
+    {
+      title: "GoGift Platform",
+      role: "UI Systems Contributor",
+      context:
+        "A startup wanted to launch a digital gifting system with gift cards, internal tracking, and admin control.",
+      problem: [
+        "They needed internal admin tooling with a clean UI.",
+        "Reliable gift lifecycle tracking and structured backend logic were missing.",
+      ],
+      decisions: [
+        "Built and refined the internal admin dashboard (Laravel + Filament).",
+        "Implemented structured gift management workflows with validation.",
+        "Improved API stability and modeled users, gifts, and transactions.",
+      ],
+      impact: [
+        "Delivered a stable internal tool for digital gift operations.",
+        "Reduced admin friction and manual errors.",
+        "Provided structured lifecycle tracking for gifts.",
+      ],
+      outcome: "Stable internal tooling with reliable gift tracking.",
+      tags: ["Vue.js", "Capacitor", "Laravel", "Filament", "MySQL"],
+      accent: "from-violet-400/70 via-fuchsia-400/70 to-rose-400/70",
+      badge: "border-violet-100 bg-violet-50 text-violet-700",
+      gallery: [
+        { src: "/content/GoGift/3.png", alt: "GoGift gift creation flow" },
+        { src: "/content/GoGift/4.png", alt: "GoGift analytics view" },
+        { src: "/content/GoGift/5.png", alt: "GoGift rewards overview" },
+        { src: "/content/GoGift/6.png", alt: "GoGift settings page" },
+      ],
+      images: [
+        { src: "/content/GoGift/3.png", alt: "GoGift gift creation flow" },
+        { src: "/content/GoGift/4.png", alt: "GoGift analytics view" },
       ],
     },
   ];
@@ -282,12 +321,12 @@ export default function Home() {
               </div>
 
               <h1 className="text-4xl font-semibold tracking-tight text-zinc-900 sm:text-5xl lg:text-6xl">
-                Building logic that <br className="hidden sm:block" />
-                <span className="text-zinc-400">drives business.</span>
+                I Build Clean, Scalable <br className="hidden sm:block" />
+                <span className="text-zinc-400">Web Systems for Growing Businesses</span>
               </h1>
               
               <p className="text-lg leading-relaxed text-zinc-600">
-                Hi, I’m <strong>Aimen Ouyahia</strong>. I’m a Full Stack Web Developer based in Algiers. I turn messy requirements into clean, production-ready systems using Laravel, React, and Vue.
+                I design and build structured web systems that help businesses operate more efficiently. My focus is combining clean user interfaces with reliable backend logic — turning messy workflows into clear, maintainable digital tools.
               </p>
 
               <div className="flex flex-wrap gap-4 pt-2">
@@ -422,9 +461,50 @@ export default function Home() {
                         {project.role}
                       </span>
                     </div>
-                    <p className="mt-3 text-base leading-relaxed text-zinc-600">
-                      {project.desc}
-                    </p>
+                    <div className="mt-4 grid gap-4 text-sm text-zinc-600">
+                      <div>
+                        <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-zinc-500">
+                          Context
+                        </p>
+                        <p className="mt-1 leading-relaxed">{project.context}</p>
+                      </div>
+                      <div>
+                        <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-zinc-500">
+                          Problem
+                        </p>
+                        <ul className="mt-2 space-y-1.5 pl-4 leading-relaxed text-zinc-600 list-disc">
+                          {project.problem.map((item, index) => (
+                            <li key={`${project.title}-problem-${index}`}>
+                              {item}
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                      <div>
+                        <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-zinc-500">
+                          Decisions
+                        </p>
+                        <ul className="mt-2 space-y-1.5 pl-4 leading-relaxed text-zinc-600 list-disc">
+                          {project.decisions.map((item, index) => (
+                            <li key={`${project.title}-decisions-${index}`}>
+                              {item}
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                      <div>
+                        <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-zinc-500">
+                          Impact
+                        </p>
+                        <ul className="mt-2 space-y-1.5 pl-4 leading-relaxed text-zinc-600 list-disc">
+                          {project.impact.map((item, index) => (
+                            <li key={`${project.title}-impact-${index}`}>
+                              {item}
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    </div>
 
                     <div className="mt-6 flex flex-wrap gap-2">
                       {project.tags.map((tag) => (
@@ -468,10 +548,8 @@ export default function Home() {
                     })}
                   </div>
                   <div className="border-t border-zinc-100 bg-zinc-50 px-6 py-3 text-xs text-zinc-500">
-                    <span className="font-semibold text-zinc-700">
-                      Problems solved:
-                    </span>{" "}
-                    {project.impact}
+                    <span className="font-semibold text-zinc-700">Outcome:</span>{" "}
+                    {project.outcome}
                   </div>
                 </article>
               ))}

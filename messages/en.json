@@ -1,0 +1,196 @@
+{
+  "meta": {
+    "title": "Aimen Ouyahia | Full Stack Web Developer",
+    "description": "Full Stack Web Developer focused on building, fixing, and scaling real-world applications."
+  },
+  "brand": {
+    "role": "Full Stack Developer",
+    "location": "Algiers, Algeria",
+    "hireMe": "Hire Me"
+  },
+  "nav": {
+    "overview": "Overview",
+    "expertise": "Expertise",
+    "projects": "Projects",
+    "stack": "Stack",
+    "contact": "Contact"
+  },
+  "language": {
+    "label": "Language",
+    "fr": "FR",
+    "en": "EN"
+  },
+  "hero": {
+    "available": "Available for new projects",
+    "titleStart": "I Build Clean, Scalable",
+    "titleAccent": "Web Systems for Growing Businesses",
+    "body": "I design and build structured web systems that help businesses operate more efficiently. My focus is combining clean user interfaces with reliable backend logic — turning messy workflows into clear, maintainable digital tools.",
+    "viewWork": "View Selected Work",
+    "contact": "Contact Me",
+    "photoAlt": "Aimen Ouyahia"
+  },
+  "expertise": {
+    "title": "Expertise",
+    "subtitle": "Problems I solve on a daily basis.",
+    "appsTitle": "Web Apps & Tools",
+    "appsBody": "Building full web applications and internal tools using Laravel, React, Vue, and Filament. Focused on clarity and logic.",
+    "fullStackTitle": "Full Stack Dev",
+    "fullStackBody": "Designing and connecting frontends with backend logic, handling authentication, validation, and real-world edge cases.",
+    "uiTitle": "UI & Iteration",
+    "uiBody": "Strong CSS layout control. I build custom landing pages and iterate quickly based on business feedback."
+  },
+  "trust": {
+    "title": "Trust & Delivery",
+    "subtitle": "Clear communication, clean handoff, and dependable support.",
+    "turnaround": "<48h turnaround for fixes",
+    "response": "Fast response time and clear updates",
+    "handoff": "Clean handoff with docs and walkthrough",
+    "maintenance": "Post-launch maintenance available"
+  },
+  "projects": {
+    "title": "Selected Work",
+    "subtitle": "Real applications running in production.",
+    "context": "Context",
+    "problem": "Problem",
+    "decisions": "Decisions",
+    "impact": "Impact",
+    "outcome": "Outcome:",
+    "gallery": "Gallery",
+    "close": "Close",
+    "openGallery": "Open {title} gallery",
+    "viewImage": "View {alt}",
+    "items": {
+      "dagger": {
+        "title": "Dagger – Streetwear Ecommerce System",
+        "role": "Full Stack Ecommerce & Ops",
+        "context": "An Algerian streetwear brand sold through DMs and WhatsApp. They needed a real storefront, COD checkout for 58 wilayas, and an admin layer so orders, stock, and abandoned checkouts were not lost in chats.",
+        "problem": [
+          "Manual DM selling caused missed orders and slow replies.",
+          "No catalog, stock, or order history the owner could trust.",
+          "Checkout had to handle Algerian delivery (wilaya / commune / home vs bureau) without confusing customers.",
+          "Partial form fills disappeared, so ads spend had no follow-up list."
+        ],
+        "decisions": [
+          "Built a Next.js storefront with a dark branded UI, product gallery, and RTL Arabic COD checkout.",
+          "Backed products, variants, stock, and orders on Supabase, with admin-driven sizes, colors, and sale pricing.",
+          "Wired 58-wilaya delivery pricing and commune lists so totals calculate in checkout.",
+          "Added a dark admin command center, saved checkout drafts, and sent Telegram alerts on every confirmed order.",
+          "Connected Meta Pixel + GA4 (ViewContent, InitiateCheckout, Purchase) for ads and conversion tracking."
+        ],
+        "impact": [
+          "Replaced DM selling with a production storefront customers can complete themselves.",
+          "Centralized orders, stock, and abandoned checkouts in one admin panel.",
+          "New orders land in Telegram instead of being checked manually.",
+          "Recoverable leads from people who start checkout but never buy."
+        ],
+        "outcome": "Moved sales from DMs to a scalable COD store with live ops, not just a catalog.",
+        "galleryAlts": [
+          "Dagger storefront homepage",
+          "Dagger featured drops catalog",
+          "Dagger product page with RTL COD checkout",
+          "Dagger admin command center"
+        ]
+      },
+      "ibh": {
+        "title": "IBH — Real Estate Platform",
+        "role": "Lead Full-Stack Developer",
+        "context": "IBH (Immobilier Bâtiment Hebbache) needed a production-ready real estate site: branded public pages, a project catalog, and an admin workflow their team could actually maintain.",
+        "problem": [
+          "Amenities were hardcoded checkbox lists — easy to desync, hard to scale, and icon matching broke when names drifted.",
+          "The dashboard UI was confusing: amenities, images, and apartment types (F2 / F3 / F4) did not map cleanly to what visitors saw.",
+          "Filters failed in production — finished projects like Hebbache Residence were not appearing.",
+          "Carousels and galleries did not loop, image ratios cropped poorly, and some apartment types never rendered."
+        ],
+        "decisions": [
+          "Centralized all amenities into one Amenities CPT, scoped Collective (project) or Private (apartment).",
+          "Dynamically populated ACF checkboxes from that CPT and resolved labels plus Media Library icons in PHP.",
+          "Built custom templates for the projects archive, single project, and unit-detail pages.",
+          "Normalized Finished / Ongoing filters (EN + FR) and fixed looping galleries and type display."
+        ],
+        "impact": [
+          "Editors add an amenity once and it appears in the right project checkboxes — no code edits for new items.",
+          "Project pages stay consistent: collective amenities vs apartment carousel for private ones.",
+          "Catalog filters and apartment-type pages match what is actually in the dashboard."
+        ],
+        "outcome": "A maintainable IBH catalog and project system — one amenity pool, clear Collective/Private selection, and frontend pages that stay in sync with WordPress.",
+        "galleryAlts": [
+          "IBH homepage hero for Résidence Djanet",
+          "IBH history stats and project catalog",
+          "IBH Hebbache Residence project page",
+          "IBH interior gallery and site footer",
+          "IBH contact and visit booking form"
+        ]
+      },
+      "byteflow": {
+        "title": "Byte Flow – Hotel Landing System",
+        "role": "UI Systems & Deployment",
+        "context": "A hotel marketing company needed customized landing pages for multiple hotel brands, each with distinct branding, layouts, and content blocks.",
+        "problem": [
+          "Inconsistent pages made the brand experience feel fragmented.",
+          "Manual updates slowed new hotel launches and made scaling difficult.",
+          "Duplicated adjustments created ongoing maintenance friction."
+        ],
+        "decisions": [
+          "Rebuilt the landing system with reusable Laravel template components.",
+          "Standardized the internal layout structure while preserving brand uniqueness.",
+          "Improved responsive behavior, content block reusability, and layout consistency.",
+          "Streamlined deployment with Docker + Nginx."
+        ],
+        "impact": [
+          "Faster deployment of new hotel pages.",
+          "Reduced maintenance overhead and rework.",
+          "Cleaner frontend-backend integration with consistent UI delivery.",
+          "More professional, consistent brand presentation."
+        ],
+        "outcome": "Faster launches with consistent brand presentation.",
+        "galleryAlts": [
+          "Byte Flow landing page hero",
+          "Byte Flow amenities section",
+          "Byte Flow booking section",
+          "Byte Flow featured suites",
+          "Byte Flow room highlights",
+          "Byte Flow contact section",
+          "Byte Flow footer layout"
+        ]
+      },
+      "gogift": {
+        "title": "GoGift Platform",
+        "role": "UI Systems Contributor",
+        "context": "A startup wanted to launch a digital gifting system with gift cards, internal tracking, and admin control.",
+        "problem": [
+          "They needed internal admin tooling with a clean UI.",
+          "Reliable gift lifecycle tracking and structured backend logic were missing."
+        ],
+        "decisions": [
+          "Built and refined the internal admin dashboard (Laravel + Filament).",
+          "Implemented structured gift management workflows with validation.",
+          "Improved API stability and modeled users, gifts, and transactions."
+        ],
+        "impact": [
+          "Delivered a stable internal tool for digital gift operations.",
+          "Reduced admin friction and manual errors.",
+          "Provided structured lifecycle tracking for gifts."
+        ],
+        "outcome": "Stable internal tooling with reliable gift tracking.",
+        "galleryAlts": [
+          "GoGift gift creation flow",
+          "GoGift analytics view",
+          "GoGift rewards overview",
+          "GoGift settings page"
+        ]
+      }
+    }
+  },
+  "stack": {
+    "title": "Tech Stack"
+  },
+  "contact": {
+    "title": "Ready to collaborate?",
+    "body": "If you need help fixing an existing project or building a clean dashboard, I am available for freelance work.",
+    "emailLabel": "Email",
+    "whatsappLabel": "WhatsApp",
+    "emailSubject": "Project Inquiry",
+    "emailBody": "Hi Aimen,\n\nI would like to discuss a project.\n",
+    "whatsappBody": "Hi Aimen, I would like to discuss a project."
+  }
+}

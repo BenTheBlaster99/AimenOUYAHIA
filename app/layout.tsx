@@ -1,6 +1,7 @@
-// app/layout.tsx
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import { LanguageProvider } from "@/components/language-provider";
+import { messagesByLocale, defaultLocale } from "@/lib/i18n";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -13,10 +14,11 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+const defaultMessages = messagesByLocale[defaultLocale];
+
 export const metadata: Metadata = {
-  title: "Aimen Ouyahia | Full Stack Web Developer",
-  description:
-    "Full Stack Web Developer focused on building, fixing, and scaling real-world applications.",
+  title: defaultMessages.meta.title,
+  description: defaultMessages.meta.description,
 };
 
 export default function RootLayout({
@@ -25,12 +27,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    // Added 'scroll-smooth' here
-    <html lang="en" className="scroll-smooth">
+    <html lang={defaultLocale} className="scroll-smooth">
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased bg-white text-zinc-900 dark:bg-white dark:text-zinc-900`}
       >
-        {children}
+        <LanguageProvider>{children}</LanguageProvider>
       </body>
     </html>
   );

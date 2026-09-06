@@ -1,0 +1,196 @@
+{
+  "meta": {
+    "title": "Aimen Ouyahia | Développeur web full stack",
+    "description": "Développeur web full stack, je construis, corrige et fais grandir des applications utilisées en conditions réelles."
+  },
+  "brand": {
+    "role": "Développeur full stack",
+    "location": "Alger, Algérie",
+    "hireMe": "Me recruter"
+  },
+  "nav": {
+    "overview": "Aperçu",
+    "expertise": "Expertise",
+    "projects": "Projets",
+    "stack": "Stack",
+    "contact": "Contact"
+  },
+  "language": {
+    "label": "Langue",
+    "fr": "FR",
+    "en": "EN"
+  },
+  "hero": {
+    "available": "Disponible pour de nouveaux projets",
+    "titleStart": "Je conçois des systèmes web",
+    "titleAccent": "propres et évolutifs pour les entreprises en croissance",
+    "body": "Je conçois et construis des systèmes web structurés qui aident les entreprises à mieux fonctionner. Je relie des interfaces claires à une logique backend fiable — pour transformer des process brouillons en outils numériques maintenables.",
+    "viewWork": "Voir les projets",
+    "contact": "Me contacter",
+    "photoAlt": "Aimen Ouyahia"
+  },
+  "expertise": {
+    "title": "Expertise",
+    "subtitle": "Les problèmes que je résous au quotidien.",
+    "appsTitle": "Apps web & outils",
+    "appsBody": "Conception d'applications web et d'outils internes avec Laravel, React, Vue et Filament. Clarté et logique d'abord.",
+    "fullStackTitle": "Développement full stack",
+    "fullStackBody": "Relier le frontend à la logique backend : authentification, validation et cas réels.",
+    "uiTitle": "UI & itération",
+    "uiBody": "Maîtrise du CSS et des layouts. Je construis des landing pages sur mesure et j'itère vite selon le retour métier."
+  },
+  "trust": {
+    "title": "Confiance & livraison",
+    "subtitle": "Communication claire, passation propre, support fiable.",
+    "turnaround": "Corrections en moins de 48 h",
+    "response": "Réponse rapide et mises à jour claires",
+    "handoff": "Passation propre avec docs et walkthrough",
+    "maintenance": "Maintenance après lancement disponible"
+  },
+  "projects": {
+    "title": "Travaux sélectionnés",
+    "subtitle": "Des applications réellement en production.",
+    "context": "Contexte",
+    "problem": "Problème",
+    "decisions": "Décisions",
+    "impact": "Impact",
+    "outcome": "Résultat :",
+    "gallery": "Galerie",
+    "close": "Fermer",
+    "openGallery": "Ouvrir la galerie {title}",
+    "viewImage": "Voir {alt}",
+    "items": {
+      "dagger": {
+        "title": "Dagger – Système e-commerce streetwear",
+        "role": "E-commerce full stack & ops",
+        "context": "Une marque streetwear algérienne vendait via DM et WhatsApp. Elle avait besoin d'une vraie boutique, d'un checkout COD pour 58 wilayas, et d'un admin pour que commandes, stock et checkouts abandonnés ne se perdent plus dans les discussions.",
+        "problem": [
+          "La vente manuelle en DM faisait rater des commandes et ralentissait les réponses.",
+          "Aucun catalogue, stock ou historique de commandes fiable pour le propriétaire.",
+          "Le checkout devait gérer la livraison algérienne (wilaya / commune / domicile vs bureau) sans perdre le client.",
+          "Les formulaires partiels disparaissaient : les pubs n'avaient aucune liste de relance."
+        ],
+        "decisions": [
+          "Storefront Next.js, UI sombre, galerie produits et checkout COD arabe RTL.",
+          "Produits, variantes, stock et commandes sur Supabase, avec tailles, couleurs et prix promo gérés depuis l'admin.",
+          "Tarifs de livraison des 58 wilayas et listes de communes pour calculer le total au checkout.",
+          "Centre de commande admin sombre, brouillons de checkout enregistrés, alertes Telegram à chaque commande confirmée.",
+          "Meta Pixel + GA4 (ViewContent, InitiateCheckout, Purchase) pour le tracking ads."
+        ],
+        "impact": [
+          "La vente par DM est remplacée par une boutique que les clients terminent seuls.",
+          "Commandes, stock et checkouts abandonnés centralisés dans un seul admin.",
+          "Les nouvelles commandes arrivent sur Telegram au lieu d'être vérifiées à la main.",
+          "Leads récupérables : ceux qui commencent le checkout sans acheter."
+        ],
+        "outcome": "Les ventes sont passées des DM à une boutique COD scalable, avec de l'ops en direct, pas seulement un catalogue.",
+        "galleryAlts": [
+          "Page d'accueil de la boutique Dagger",
+          "Catalogue Featured Drops Dagger",
+          "Fiche produit Dagger avec checkout COD RTL",
+          "Centre de commande admin Dagger"
+        ]
+      },
+      "ibh": {
+        "title": "IBH — Plateforme immobilière",
+        "role": "Développeur full stack lead",
+        "context": "IBH (Immobilier Bâtiment Hebbache) avait besoin d'un site immobilier prêt pour la prod : pages publiques de marque, catalogue de projets, et un workflow admin que l'équipe peut vraiment tenir.",
+        "problem": [
+          "Les commodités étaient des listes de cases figées — faciles à désynchroniser, dures à faire grandir, et les icônes cassaient dès que les noms divergeaient.",
+          "Le dashboard était confus : commodités, images et types d'appartements (F2 / F3 / F4) ne correspondaient pas à ce que voyaient les visiteurs.",
+          "Les filtres plantaient en prod — des projets livrés comme Hebbache Residence n'apparaissaient pas.",
+          "Carrousels et galeries ne bouclaient pas, les ratios recadraient mal, certains types ne s'affichaient jamais."
+        ],
+        "decisions": [
+          "Toutes les commodités dans un CPT unique, scopées Collectif (projet) ou Privé (appartement).",
+          "Cases ACF peuplées dynamiquement depuis ce CPT, labels et icônes Media Library résolus en PHP.",
+          "Templates custom : archive projets, fiche projet, pages types.",
+          "Filtres Livré / En cours normalisés (EN + FR), galeries en boucle et affichage des types corrigés."
+        ],
+        "impact": [
+          "Un éditeur ajoute une commodité une fois : elle apparaît dans les bonnes cases projet, sans toucher au code.",
+          "Pages projet cohérentes : commodités collectives vs carrousel appartement pour les privées.",
+          "Filtres catalogue et pages de types alignés sur le dashboard."
+        ],
+        "outcome": "Un catalogue IBH maintenable — un seul vivier de commodités, choix Collectif/Privé clair, et un frontend qui reste synchro avec WordPress.",
+        "galleryAlts": [
+          "Hero IBH — Résidence Djanet",
+          "Stats d'historique et catalogue de projets IBH",
+          "Fiche projet Hebbache Residence",
+          "Galerie intérieure et pied de page IBH",
+          "Formulaire de contact et de visite IBH"
+        ]
+      },
+      "byteflow": {
+        "title": "Byte Flow – Système de landing hôtels",
+        "role": "Systèmes UI & déploiement",
+        "context": "Une agence marketing hôtelière avait besoin de landing pages sur mesure pour plusieurs marques, chacune avec son identité, ses layouts et ses blocs de contenu.",
+        "problem": [
+          "Des pages incohérentes fragmentaient l'expérience de marque.",
+          "Les mises à jour manuelles ralentissaient les lancements et rendaient le scale difficile.",
+          "Les ajustements dupliqués créaient de la friction de maintenance."
+        ],
+        "decisions": [
+          "Reconstruction du système de landing avec des composants Laravel réutilisables.",
+          "Structure interne standardisée, tout en gardant l'identité de chaque marque.",
+          "Meilleur responsive, blocs réutilisables, layouts cohérents.",
+          "Déploiement simplifié avec Docker + Nginx."
+        ],
+        "impact": [
+          "Déploiement plus rapide des nouvelles pages hôtels.",
+          "Moins de maintenance et de retravail.",
+          "Intégration front-back plus propre, UI plus régulière.",
+          "Présentation de marque plus professionnelle et cohérente."
+        ],
+        "outcome": "Des lancements plus rapides, avec une présentation de marque cohérente.",
+        "galleryAlts": [
+          "Hero de landing Byte Flow",
+          "Section équipements Byte Flow",
+          "Section réservation Byte Flow",
+          "Suites mises en avant Byte Flow",
+          "Points forts des chambres Byte Flow",
+          "Section contact Byte Flow",
+          "Pied de page Byte Flow"
+        ]
+      },
+      "gogift": {
+        "title": "Plateforme GoGift",
+        "role": "Contributeur systèmes UI",
+        "context": "Une startup voulait lancer un système de cadeaux digitaux : cartes cadeaux, suivi interne et contrôle admin.",
+        "problem": [
+          "Il leur fallait un outil admin interne avec une UI propre.",
+          "Le suivi du cycle de vie des cadeaux et une logique backend structurée manquaient."
+        ],
+        "decisions": [
+          "Dashboard admin interne (Laravel + Filament) conçu et affiné.",
+          "Workflows de gestion des cadeaux structurés, avec validation.",
+          "API plus stable, modèle users / cadeaux / transactions."
+        ],
+        "impact": [
+          "Outil interne stable pour les opérations cadeaux digitaux.",
+          "Moins de friction admin et d'erreurs manuelles.",
+          "Suivi structuré du cycle de vie des cadeaux."
+        ],
+        "outcome": "Un outillage interne stable, avec un suivi fiable des cadeaux.",
+        "galleryAlts": [
+          "Parcours de création de cadeau GoGift",
+          "Vue analytics GoGift",
+          "Aperçu des récompenses GoGift",
+          "Page de paramètres GoGift"
+        ]
+      }
+    }
+  },
+  "stack": {
+    "title": "Stack technique"
+  },
+  "contact": {
+    "title": "Prêt à collaborer ?",
+    "body": "Si vous avez besoin d'aide pour corriger un projet existant ou construire un dashboard propre, je suis disponible en freelance.",
+    "emailLabel": "Email",
+    "whatsappLabel": "WhatsApp",
+    "emailSubject": "Demande de projet",
+    "emailBody": "Bonjour Aimen,\n\nJe souhaiterais discuter d'un projet.\n",
+    "whatsappBody": "Salut Aimen, je souhaiterais discuter d'un projet."
+  }
+}

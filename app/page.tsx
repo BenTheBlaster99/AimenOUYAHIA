@@ -21,8 +21,9 @@ import {
   SiWhatsapp,
 } from "react-icons/si";
 import { FiMail } from "react-icons/fi";
-
-// --- COMPONENTS & ICONS ---
+import { LanguageSwitcher } from "@/components/language-switcher";
+import { useI18n } from "@/components/language-provider";
+import { interpolate } from "@/lib/i18n";
 
 function NavIcon({ name }: { name: string }) {
   const icons: Record<string, React.ReactNode> = {
@@ -50,18 +51,95 @@ function NavIcon({ name }: { name: string }) {
   );
 }
 
+const projectMeta = [
+  {
+    id: "dagger" as const,
+    tags: ["Next.js", "Supabase", "PostgreSQL", "Telegram API", "Meta Pixel", "Vercel"],
+    accent: "from-zinc-700/70 via-red-500/70 to-rose-400/70",
+    badge: "border-rose-100 bg-rose-50 text-rose-800",
+    gallery: [
+      "/content/new%20dagger/Dropped%20Image.png",
+      "/content/new%20dagger/Dropped%20Image%20(2).png",
+      "/content/new%20dagger/Dropped%20Image%20(3).png",
+      "/content/new%20dagger/Dropped%20Image%20(4).png",
+    ],
+    images: [
+      "/content/new%20dagger/Dropped%20Image.png",
+      "/content/new%20dagger/Dropped%20Image%20(2).png",
+      "/content/new%20dagger/Dropped%20Image%20(3).png",
+      "/content/new%20dagger/Dropped%20Image%20(4).png",
+    ],
+  },
+  {
+    id: "ibh" as const,
+    tags: ["WordPress", "ACF", "Custom PHP", "Astra / Elementor"],
+    accent: "from-teal-800/70 via-orange-500/70 to-amber-400/70",
+    badge: "border-orange-100 bg-orange-50 text-orange-800",
+    gallery: [
+      "/content/ibh/Dropped%20Image.png",
+      "/content/ibh/Dropped%20Image%20(2).png",
+      "/content/ibh/Dropped%20Image%20(3).png",
+      "/content/ibh/Dropped%20Image%20(4).png",
+      "/content/ibh/Dropped%20Image%20(5).png",
+    ],
+    images: [
+      "/content/ibh/Dropped%20Image.png",
+      "/content/ibh/Dropped%20Image%20(2).png",
+      "/content/ibh/Dropped%20Image%20(3).png",
+      "/content/ibh/Dropped%20Image%20(5).png",
+    ],
+  },
+  {
+    id: "byteflow" as const,
+    tags: ["React.js", "Nginx", "Docker", "CI/CD"],
+    accent: "from-emerald-400/70 via-teal-400/70 to-cyan-400/70",
+    badge: "border-emerald-100 bg-emerald-50 text-emerald-700",
+    gallery: [
+      "/content/ByteFlow%20-%20landing%20pages/0.png",
+      "/content/ByteFlow%20-%20landing%20pages/1.png",
+      "/content/ByteFlow%20-%20landing%20pages/2.png",
+      "/content/ByteFlow%20-%20landing%20pages/3.png",
+      "/content/ByteFlow%20-%20landing%20pages/5.png",
+      "/content/ByteFlow%20-%20landing%20pages/8.png",
+      "/content/ByteFlow%20-%20landing%20pages/9.png",
+    ],
+    images: [
+      "/content/ByteFlow%20-%20landing%20pages/0.png",
+      "/content/ByteFlow%20-%20landing%20pages/2.png",
+      "/content/ByteFlow%20-%20landing%20pages/5.png",
+      "/content/ByteFlow%20-%20landing%20pages/8.png",
+    ],
+  },
+  {
+    id: "gogift" as const,
+    tags: ["Vue.js", "Capacitor", "Laravel", "Filament", "MySQL"],
+    accent: "from-violet-400/70 via-fuchsia-400/70 to-rose-400/70",
+    badge: "border-violet-100 bg-violet-50 text-violet-700",
+    gallery: [
+      "/content/GoGift/3.png",
+      "/content/GoGift/4.png",
+      "/content/GoGift/5.png",
+      "/content/GoGift/6.png",
+    ],
+    images: ["/content/GoGift/3.png", "/content/GoGift/4.png"],
+  },
+];
+
 export default function Home() {
+  const { t } = useI18n();
   const email = "aimen.ouyahia.dev2@outlook.com";
-  const emailHref =
-    "https://mail.google.com/mail/?view=cm&fs=1&to=aimen.ouyahia.dev2@outlook.com&su=Project%20Inquiry&body=Hi%20Aimen,%0D%0A%0D%0AI%20would%20like%20to%20discuss%20a%20project.%0D%0A";
-  const whatsappHref =
-    "https://wa.me/213779816076?text=Hi%20Aimen%2C%20I%20would%20like%20to%20discuss%20a%20project.";
+  const emailHref = `https://mail.google.com/mail/?view=cm&fs=1&to=${email}&su=${encodeURIComponent(
+    t.contact.emailSubject
+  )}&body=${encodeURIComponent(t.contact.emailBody)}`;
+  const whatsappHref = `https://wa.me/213779816076?text=${encodeURIComponent(
+    t.contact.whatsappBody
+  )}`;
   const navItems = [
-    { name: "Overview", id: "#hero", icon: "home" },
-    { name: "Expertise", id: "#what-i-do", icon: "work" },
-    { name: "Projects", id: "#projects", icon: "projects" },
-    { name: "Stack", id: "#tech-stack", icon: "stack" },
-    { name: "Contact", id: "#contact", icon: "contact" },
+    { name: t.nav.overview, id: "#hero", icon: "home" },
+    { name: t.nav.expertise, id: "#what-i-do", icon: "work" },
+    { name: t.nav.projects, id: "#projects", icon: "projects" },
+    { name: t.nav.stack, id: "#tech-stack", icon: "stack" },
+    { name: t.nav.contact, id: "#contact", icon: "contact" },
   ];
   const socialLinks = [
     {
@@ -80,154 +158,24 @@ export default function Home() {
       icon: SiLinkedin,
     },
   ];
-  const projects = [
-    {
-      title: "Byte Flow – Hotel Landing System",
-      role: "UI Systems & Deployment",
-      context:
-        "A hotel marketing company needed customized landing pages for multiple hotel brands, each with distinct branding, layouts, and content blocks.",
-      problem: [
-        "Inconsistent pages made the brand experience feel fragmented.",
-        "Manual updates slowed new hotel launches and made scaling difficult.",
-        "Duplicated adjustments created ongoing maintenance friction.",
-      ],
-      decisions: [
-        "Rebuilt the landing system with reusable Laravel template components.",
-        "Standardized the internal layout structure while preserving brand uniqueness.",
-        "Improved responsive behavior, content block reusability, and layout consistency.",
-        "Streamlined deployment with Docker + Nginx.",
-      ],
-      impact: [
-        "Faster deployment of new hotel pages.",
-        "Reduced maintenance overhead and rework.",
-        "Cleaner frontend-backend integration with consistent UI delivery.",
-        "More professional, consistent brand presentation.",
-      ],
-      outcome: "Faster launches with consistent brand presentation.",
-      tags: ["React.js", "Nginx", "Docker", "CI/CD"],
-      accent: "from-emerald-400/70 via-teal-400/70 to-cyan-400/70",
-      badge: "border-emerald-100 bg-emerald-50 text-emerald-700",
-      gallery: [
-        {
-          src: "/content/ByteFlow%20-%20landing%20pages/0.png",
-          alt: "Byte Flow landing page hero",
-        },
-        {
-          src: "/content/ByteFlow%20-%20landing%20pages/1.png",
-          alt: "Byte Flow amenities section",
-        },
-        {
-          src: "/content/ByteFlow%20-%20landing%20pages/2.png",
-          alt: "Byte Flow booking section",
-        },
-        {
-          src: "/content/ByteFlow%20-%20landing%20pages/3.png",
-          alt: "Byte Flow featured suites",
-        },
-        {
-          src: "/content/ByteFlow%20-%20landing%20pages/5.png",
-          alt: "Byte Flow room highlights",
-        },
-        {
-          src: "/content/ByteFlow%20-%20landing%20pages/8.png",
-          alt: "Byte Flow contact section",
-        },
-        {
-          src: "/content/ByteFlow%20-%20landing%20pages/9.png",
-          alt: "Byte Flow footer layout",
-        },
-      ],
-      images: [
-        {
-          src: "/content/ByteFlow%20-%20landing%20pages/0.png",
-          alt: "Byte Flow landing page hero",
-        },
-        {
-          src: "/content/ByteFlow%20-%20landing%20pages/2.png",
-          alt: "Byte Flow booking section",
-        },
-        {
-          src: "/content/ByteFlow%20-%20landing%20pages/5.png",
-          alt: "Byte Flow room highlights",
-        },
-        {
-          src: "/content/ByteFlow%20-%20landing%20pages/8.png",
-          alt: "Byte Flow contact section",
-        },
-      ],
-    },
-    {
-      title: "Dagger – Ecommerce System",
-      role: "UI-Focused Full Stack",
-      context: "A clothing brand handled orders manually through messages and DMs.",
-      problem: [
-        "Manual processing caused lost orders and slow customer responses.",
-        "No structured inventory tracking or order history.",
-        "There was no automation layer to support growth.",
-      ],
-      decisions: [
-        "Built a Next.js ecommerce system with a Supabase-backed CMS.",
-        "Delivered a product catalog and structured checkout flow.",
-        "Persisted orders in the database with automated email notifications.",
-        "Added admin-side order visibility for operational control.",
-      ],
-      impact: [
-        "Replaced DM-based selling with a structured storefront.",
-        "Centralized order tracking and history.",
-        "Reduced response time and enabled scalable order management.",
-      ],
-      outcome: "Moved sales from DMs to a scalable ecommerce flow.",
-      tags: ["Next.js", "Supabase"],
-      accent: "from-amber-400/70 via-orange-400/70 to-rose-400/70",
-      badge: "border-amber-100 bg-amber-50 text-amber-700",
-      gallery: [
-        { src: "/content/dagger/1.png", alt: "Dagger homepage" },
-        { src: "/content/dagger/2.png", alt: "Dagger product grid" },
-        { src: "/content/dagger/3.png", alt: "Dagger product detail" },
-        { src: "/content/dagger/4.png", alt: "Dagger checkout view" },
-      ],
-      images: [
-        { src: "/content/dagger/1.png", alt: "Dagger homepage" },
-        { src: "/content/dagger/2.png", alt: "Dagger product grid" },
-        { src: "/content/dagger/3.png", alt: "Dagger product detail" },
-        { src: "/content/dagger/4.png", alt: "Dagger checkout view" },
-      ],
-    },
-    {
-      title: "GoGift Platform",
-      role: "UI Systems Contributor",
-      context:
-        "A startup wanted to launch a digital gifting system with gift cards, internal tracking, and admin control.",
-      problem: [
-        "They needed internal admin tooling with a clean UI.",
-        "Reliable gift lifecycle tracking and structured backend logic were missing.",
-      ],
-      decisions: [
-        "Built and refined the internal admin dashboard (Laravel + Filament).",
-        "Implemented structured gift management workflows with validation.",
-        "Improved API stability and modeled users, gifts, and transactions.",
-      ],
-      impact: [
-        "Delivered a stable internal tool for digital gift operations.",
-        "Reduced admin friction and manual errors.",
-        "Provided structured lifecycle tracking for gifts.",
-      ],
-      outcome: "Stable internal tooling with reliable gift tracking.",
-      tags: ["Vue.js", "Capacitor", "Laravel", "Filament", "MySQL"],
-      accent: "from-violet-400/70 via-fuchsia-400/70 to-rose-400/70",
-      badge: "border-violet-100 bg-violet-50 text-violet-700",
-      gallery: [
-        { src: "/content/GoGift/3.png", alt: "GoGift gift creation flow" },
-        { src: "/content/GoGift/4.png", alt: "GoGift analytics view" },
-        { src: "/content/GoGift/5.png", alt: "GoGift rewards overview" },
-        { src: "/content/GoGift/6.png", alt: "GoGift settings page" },
-      ],
-      images: [
-        { src: "/content/GoGift/3.png", alt: "GoGift gift creation flow" },
-        { src: "/content/GoGift/4.png", alt: "GoGift analytics view" },
-      ],
-    },
-  ];
+  const projects = projectMeta.map((meta) => {
+    const copy = t.projects.items[meta.id];
+    return {
+      ...meta,
+      ...copy,
+      gallery: meta.gallery.map((src, index) => ({
+        src,
+        alt: copy.galleryAlts[index] ?? copy.title,
+      })),
+      images: meta.images.map((src) => {
+        const galleryIndex = meta.gallery.indexOf(src);
+        return {
+          src,
+          alt: copy.galleryAlts[galleryIndex] ?? copy.title,
+        };
+      }),
+    };
+  });
   const [activeGallery, setActiveGallery] = useState<{
     projectIndex: number;
     imageIndex: number;
@@ -255,18 +203,16 @@ export default function Home() {
 
   return (
     <div className="relative min-h-screen bg-white text-zinc-900 dark:bg-white dark:text-zinc-900 lg:flex lg:gap-10">
-      
-      {/* --- DASHBOARD SIDEBAR (Desktop) --- */}
       <aside className="sticky top-8 hidden h-fit w-64 flex-col gap-8 self-start rounded-3xl border border-zinc-200 bg-white px-6 py-7 shadow-sm lg:flex">
         <div className="mb-10 flex flex-col gap-1">
           <h1 className="font-heading text-xl font-bold tracking-tight">Aimen Ouyahia</h1>
-          <p className="text-xs font-medium text-zinc-500">Full Stack Developer</p>
+          <p className="text-xs font-medium text-zinc-500">{t.brand.role}</p>
         </div>
 
         <nav className="flex flex-1 flex-col gap-1">
           {navItems.map((item) => (
             <a
-              key={item.name}
+              key={item.id}
               href={item.id}
               className="group flex items-center gap-3 rounded-md px-3 py-2 text-sm font-medium text-zinc-600 transition hover:bg-zinc-100 hover:text-zinc-900"
             >
@@ -279,8 +225,13 @@ export default function Home() {
         </nav>
 
         <div className="flex flex-col gap-4 text-xs text-zinc-500">
+          <LanguageSwitcher />
           <div className="h-px w-full bg-zinc-200" />
-          <p>© 2025 Aimen Ouyahia.<br/>Algiers, Algeria</p>
+          <p>
+            © 2025 Aimen Ouyahia.
+            <br />
+            {t.brand.location}
+          </p>
           <div className="flex gap-3 text-zinc-600">
             {socialLinks.map(({ label, href, icon: Icon }) => (
               <a
@@ -298,18 +249,18 @@ export default function Home() {
         </div>
       </aside>
 
-      {/* --- MOBILE HEADER --- */}
-      <div className="sticky top-0 z-50 flex items-center justify-between border-b border-zinc-200 bg-white/90 px-6 py-4 backdrop-blur-md lg:hidden">
-         <span className="font-bold">Aimen Ouyahia</span>
-         <a href="#contact" className="text-sm font-medium text-zinc-600">Hire Me</a>
+      <div className="sticky top-0 z-50 flex items-center justify-between gap-3 border-b border-zinc-200 bg-white/90 px-6 py-4 backdrop-blur-md lg:hidden">
+        <span className="font-bold">Aimen Ouyahia</span>
+        <div className="flex items-center gap-3">
+          <LanguageSwitcher compact />
+          <a href="#contact" className="text-sm font-medium text-zinc-600">
+            {t.brand.hireMe}
+          </a>
+        </div>
       </div>
 
-      {/* --- MAIN CONTENT --- */}
-      {/* Reduced padding (py-12 to py-8) and removed max-w-3xl to let content expand */}
       <main className="flex-1 px-6 py-8 lg:px-10 lg:py-12">
         <div className="flex flex-col gap-20">
-          
-          {/* HERO SECTION - Split Layout */}
           <section
             id="hero"
             className="relative grid gap-12 rounded-3xl border border-zinc-200/70 bg-gradient-to-br from-white via-white to-amber-50/60 p-6 shadow-sm lg:grid-cols-2 lg:items-center lg:p-10"
@@ -317,40 +268,37 @@ export default function Home() {
             <div className="flex flex-col gap-6">
               <div className="inline-flex w-fit items-center rounded-full border border-zinc-200 bg-white px-3 py-1 text-xs font-medium text-zinc-600 shadow-sm">
                 <span className="mr-2 h-2 w-2 rounded-full bg-green-500 animate-pulse"></span>
-                Available for new projects
+                {t.hero.available}
               </div>
 
               <h1 className="text-4xl font-semibold tracking-tight text-zinc-900 sm:text-5xl lg:text-6xl">
-                I Build Clean, Scalable <br className="hidden sm:block" />
-                <span className="text-zinc-400">Web Systems for Growing Businesses</span>
+                {t.hero.titleStart} <br className="hidden sm:block" />
+                <span className="text-zinc-400">{t.hero.titleAccent}</span>
               </h1>
-              
-              <p className="text-lg leading-relaxed text-zinc-600">
-                I design and build structured web systems that help businesses operate more efficiently. My focus is combining clean user interfaces with reliable backend logic — turning messy workflows into clear, maintainable digital tools.
-              </p>
+
+              <p className="text-lg leading-relaxed text-zinc-600">{t.hero.body}</p>
 
               <div className="flex flex-wrap gap-4 pt-2">
                 <a
                   href="#projects"
                   className="inline-flex items-center justify-center rounded-lg bg-zinc-900 px-6 py-3 text-sm font-medium text-white transition hover:bg-zinc-700"
                 >
-                  View Selected Work
+                  {t.hero.viewWork}
                 </a>
                 <a
                   href="#contact"
                   className="inline-flex items-center justify-center rounded-lg border border-zinc-200 bg-white px-6 py-3 text-sm font-medium text-zinc-700 transition hover:bg-zinc-50 hover:text-zinc-900"
                 >
-                  Contact Me
+                  {t.hero.contact}
                 </a>
               </div>
             </div>
 
-            {/* YOUR PHOTO AREA */}
             <div className="relative order-first lg:order-last lg:h-full">
               <div className="relative aspect-square w-full max-w-md overflow-hidden rounded-2xl bg-zinc-100 shadow-lg ring-1 ring-zinc-200/70 lg:ml-auto">
                 <Image
                   src="/content/aymen.jpg"
-                  alt="Aimen Ouyahia"
+                  alt={t.hero.photoAlt}
                   fill
                   sizes="(max-width: 1024px) 100vw, 420px"
                   priority
@@ -360,38 +308,35 @@ export default function Home() {
             </div>
           </section>
 
-          {/* WHAT I DO (Expanded Grid) */}
           <section id="what-i-do" className="flex flex-col gap-8 scroll-mt-10">
             <div className="flex flex-col gap-1 border-b border-zinc-200 pb-4">
-              <h2 className="text-2xl font-semibold tracking-tight">Expertise</h2>
-              <p className="text-zinc-500">Problems I solve on a daily basis.</p>
+              <h2 className="text-2xl font-semibold tracking-tight">{t.expertise.title}</h2>
+              <p className="text-zinc-500">{t.expertise.subtitle}</p>
             </div>
-            
-            {/* Changed to grid-cols-3 for wider screens to take up space */}
+
             <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
               <div className="flex flex-col rounded-xl border border-zinc-200 bg-white p-6 shadow-sm transition hover:shadow-md">
-                 <div className="mb-4 h-10 w-10 rounded-lg bg-zinc-50 p-2 text-zinc-600">
-                    <NavIcon name="stack" />
-                 </div>
-                 <h3 className="font-medium text-zinc-900">Web Apps & Tools</h3>
-                 <p className="mt-2 text-sm text-zinc-500">Building full web applications and internal tools using Laravel, React, Vue, and Filament. Focused on clarity and logic.</p>
+                <div className="mb-4 h-10 w-10 rounded-lg bg-zinc-50 p-2 text-zinc-600">
+                  <NavIcon name="stack" />
+                </div>
+                <h3 className="font-medium text-zinc-900">{t.expertise.appsTitle}</h3>
+                <p className="mt-2 text-sm text-zinc-500">{t.expertise.appsBody}</p>
               </div>
 
               <div className="flex flex-col rounded-xl border border-zinc-200 bg-white p-6 shadow-sm transition hover:shadow-md">
-                 <div className="mb-4 h-10 w-10 rounded-lg bg-zinc-50 p-2 text-zinc-600">
-                    <NavIcon name="projects" />
-                 </div>
-                 <h3 className="font-medium text-zinc-900">Full Stack Dev</h3>
-                 <p className="mt-2 text-sm text-zinc-500">Designing and connecting frontends with backend logic, handling authentication, validation, and real-world edge cases.</p>
+                <div className="mb-4 h-10 w-10 rounded-lg bg-zinc-50 p-2 text-zinc-600">
+                  <NavIcon name="projects" />
+                </div>
+                <h3 className="font-medium text-zinc-900">{t.expertise.fullStackTitle}</h3>
+                <p className="mt-2 text-sm text-zinc-500">{t.expertise.fullStackBody}</p>
               </div>
 
-              {/* Spanning full width on mobile, but 1 col on large screens */}
               <div className="flex flex-col rounded-xl border border-zinc-200 bg-white p-6 shadow-sm transition hover:shadow-md md:col-span-2 lg:col-span-1">
-                 <div className="mb-4 h-10 w-10 rounded-lg bg-zinc-50 p-2 text-zinc-600">
-                    <NavIcon name="work" />
-                 </div>
-                 <h3 className="font-medium text-zinc-900">UI & Iteration</h3>
-                 <p className="mt-2 text-sm text-zinc-500">Strong CSS layout control. I build custom landing pages and iterate quickly based on business feedback.</p>
+                <div className="mb-4 h-10 w-10 rounded-lg bg-zinc-50 p-2 text-zinc-600">
+                  <NavIcon name="work" />
+                </div>
+                <h3 className="font-medium text-zinc-900">{t.expertise.uiTitle}</h3>
+                <p className="mt-2 text-sm text-zinc-500">{t.expertise.uiBody}</p>
               </div>
             </div>
           </section>
@@ -402,54 +347,44 @@ export default function Home() {
           >
             <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
               <div>
-                <h2 className="text-2xl font-semibold tracking-tight">
-                  Trust & Delivery
-                </h2>
-                <p className="text-zinc-500">
-                  Clear communication, clean handoff, and dependable support.
-                </p>
+                <h2 className="text-2xl font-semibold tracking-tight">{t.trust.title}</h2>
+                <p className="text-zinc-500">{t.trust.subtitle}</p>
               </div>
               <div className="flex flex-wrap gap-3 text-xs font-medium">
-                <span className="rounded-full border border-emerald-100 bg-emerald-50 px-3 py-1 text-emerald-700">
-                  10+ dashboards shipped
-                </span>
                 <span className="rounded-full border border-blue-100 bg-blue-50 px-3 py-1 text-blue-700">
-                  &lt;48h turnaround for fixes
+                  {t.trust.turnaround}
                 </span>
               </div>
             </div>
             <ul className="mt-6 grid gap-3 text-sm text-zinc-600 sm:grid-cols-3">
               <li className="flex items-center gap-2">
                 <span className="h-2 w-2 rounded-full bg-emerald-400" />
-                Fast response time and clear updates
+                {t.trust.response}
               </li>
               <li className="flex items-center gap-2">
                 <span className="h-2 w-2 rounded-full bg-blue-400" />
-                Clean handoff with docs and walkthrough
+                {t.trust.handoff}
               </li>
               <li className="flex items-center gap-2">
                 <span className="h-2 w-2 rounded-full bg-amber-400" />
-                Post-launch maintenance available
+                {t.trust.maintenance}
               </li>
             </ul>
           </section>
 
-          {/* PROJECTS (Wide Cards) */}
           <section id="projects" className="flex flex-col gap-8 scroll-mt-10">
             <div className="flex flex-col gap-1 border-b border-zinc-200 pb-4">
-              <h2 className="text-2xl font-semibold tracking-tight">Selected Work</h2>
-              <p className="text-zinc-500">Real applications running in production.</p>
+              <h2 className="text-2xl font-semibold tracking-tight">{t.projects.title}</h2>
+              <p className="text-zinc-500">{t.projects.subtitle}</p>
             </div>
 
             <div className="grid gap-6 lg:grid-cols-2">
               {projects.map((project, projectIndex) => (
                 <article
-                  key={project.title}
-                  className="group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-zinc-200 bg-white transition hover:-translate-y-1 hover:border-zinc-300 hover:shadow-xl"
+                  key={project.id}
+                  className="group relative flex flex-col overflow-hidden rounded-2xl border border-zinc-200 bg-white transition hover:-translate-y-1 hover:border-zinc-300 hover:shadow-xl"
                 >
-                  <div
-                    className={`h-1 w-full bg-gradient-to-r ${project.accent}`}
-                  />
+                  <div className={`h-1 w-full bg-gradient-to-r ${project.accent}`} />
                   <div className="p-6">
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <h3 className="text-xl font-semibold tracking-tight text-zinc-900 sm:text-2xl">
@@ -464,43 +399,37 @@ export default function Home() {
                     <div className="mt-4 grid gap-4 text-sm text-zinc-600">
                       <div>
                         <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-zinc-500">
-                          Context
+                          {t.projects.context}
                         </p>
                         <p className="mt-1 leading-relaxed">{project.context}</p>
                       </div>
                       <div>
                         <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-zinc-500">
-                          Problem
+                          {t.projects.problem}
                         </p>
-                        <ul className="mt-2 space-y-1.5 pl-4 leading-relaxed text-zinc-600 list-disc">
+                        <ul className="mt-2 list-disc space-y-1.5 pl-4 leading-relaxed text-zinc-600">
                           {project.problem.map((item, index) => (
-                            <li key={`${project.title}-problem-${index}`}>
-                              {item}
-                            </li>
+                            <li key={`${project.id}-problem-${index}`}>{item}</li>
                           ))}
                         </ul>
                       </div>
                       <div>
                         <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-zinc-500">
-                          Decisions
+                          {t.projects.decisions}
                         </p>
-                        <ul className="mt-2 space-y-1.5 pl-4 leading-relaxed text-zinc-600 list-disc">
+                        <ul className="mt-2 list-disc space-y-1.5 pl-4 leading-relaxed text-zinc-600">
                           {project.decisions.map((item, index) => (
-                            <li key={`${project.title}-decisions-${index}`}>
-                              {item}
-                            </li>
+                            <li key={`${project.id}-decisions-${index}`}>{item}</li>
                           ))}
                         </ul>
                       </div>
                       <div>
                         <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-zinc-500">
-                          Impact
+                          {t.projects.impact}
                         </p>
-                        <ul className="mt-2 space-y-1.5 pl-4 leading-relaxed text-zinc-600 list-disc">
+                        <ul className="mt-2 list-disc space-y-1.5 pl-4 leading-relaxed text-zinc-600">
                           {project.impact.map((item, index) => (
-                            <li key={`${project.title}-impact-${index}`}>
-                              {item}
-                            </li>
+                            <li key={`${project.id}-impact-${index}`}>{item}</li>
                           ))}
                         </ul>
                       </div>
@@ -517,48 +446,53 @@ export default function Home() {
                       ))}
                     </div>
                   </div>
-                  <div className="grid gap-3 border-y border-zinc-100 bg-zinc-50/60 p-4 sm:grid-cols-2">
-                    {project.images.map((image) => {
-                      const galleryIndex = project.gallery.findIndex(
-                        (item) => item.src === image.src
-                      );
+                  <div className="mt-auto">
+                    {project.images.length > 0 && (
+                      <div className="grid gap-3 border-y border-zinc-100 bg-zinc-50/60 p-4 sm:grid-cols-2">
+                        {project.images.map((image) => {
+                          const galleryIndex = project.gallery.findIndex(
+                            (item) => item.src === image.src
+                          );
 
-                      return (
-                        <button
-                          key={image.src}
-                          type="button"
-                          aria-label={`Open ${project.title} gallery`}
-                          onClick={() =>
-                            setActiveGallery({
-                              projectIndex,
-                              imageIndex: galleryIndex >= 0 ? galleryIndex : 0,
-                            })
-                          }
-                          className="relative aspect-[4/3] w-full overflow-hidden rounded-xl border border-zinc-100 bg-white transition hover:shadow-md"
-                        >
-                          <Image
-                            src={image.src}
-                            alt={image.alt}
-                            fill
-                            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                            className="object-cover transition duration-300 group-hover:scale-[1.02]"
-                          />
-                        </button>
-                      );
-                    })}
-                  </div>
-                  <div className="border-t border-zinc-100 bg-zinc-50 px-6 py-3 text-xs text-zinc-500">
-                    <span className="font-semibold text-zinc-700">Outcome:</span>{" "}
-                    {project.outcome}
+                          return (
+                            <button
+                              key={image.src}
+                              type="button"
+                              aria-label={interpolate(t.projects.openGallery, {
+                                title: project.title,
+                              })}
+                              onClick={() =>
+                                setActiveGallery({
+                                  projectIndex,
+                                  imageIndex: galleryIndex >= 0 ? galleryIndex : 0,
+                                })
+                              }
+                              className="relative aspect-[4/3] w-full overflow-hidden rounded-xl border border-zinc-100 bg-white transition hover:shadow-md"
+                            >
+                              <Image
+                                src={image.src}
+                                alt={image.alt}
+                                fill
+                                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                                className="object-cover transition duration-300 group-hover:scale-[1.02]"
+                              />
+                            </button>
+                          );
+                        })}
+                      </div>
+                    )}
+                    <div className="border-t border-zinc-100 bg-zinc-50 px-6 py-3 text-xs text-zinc-500">
+                      <span className="font-semibold text-zinc-700">{t.projects.outcome}</span>{" "}
+                      {project.outcome}
+                    </div>
                   </div>
                 </article>
               ))}
             </div>
           </section>
 
-          {/* TECH STACK */}
           <section id="tech-stack" className="flex flex-col gap-6 scroll-mt-10">
-            <h2 className="text-xl font-semibold tracking-tight">Tech Stack</h2>
+            <h2 className="text-xl font-semibold tracking-tight">{t.stack.title}</h2>
             <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
               {techStack.map(({ name, icon: Icon, color }) => (
                 <div
@@ -574,62 +508,64 @@ export default function Home() {
             </div>
           </section>
 
-          {/* CONTACT */}
           <section id="contact" className="mb-12 scroll-mt-10">
-             <div className="flex flex-col items-center justify-center gap-8 rounded-3xl border border-zinc-200 bg-white px-6 py-16 text-center text-zinc-900 shadow-sm lg:px-12">
-                <div>
-                  <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">Ready to collaborate?</h2>
-                  <p className="mx-auto mt-4 max-w-xl text-zinc-600">
-                    If you need help fixing an existing project or building a clean dashboard, I am available for freelance work.
-                  </p>
-                </div>
-                <div className="grid w-full max-w-3xl gap-3 text-left sm:grid-cols-2">
+            <div className="flex flex-col items-center justify-center gap-8 rounded-3xl border border-zinc-200 bg-white px-6 py-16 text-center text-zinc-900 shadow-sm lg:px-12">
+              <div>
+                <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">
+                  {t.contact.title}
+                </h2>
+                <p className="mx-auto mt-4 max-w-xl text-zinc-600">{t.contact.body}</p>
+              </div>
+              <div className="grid w-full max-w-3xl gap-3 text-left sm:grid-cols-2">
+                <a
+                  href={emailHref}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="group flex items-center gap-4 rounded-2xl border border-zinc-200 bg-white px-4 py-4 transition hover:border-zinc-300 hover:bg-zinc-50"
+                >
+                  <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-zinc-900 text-white">
+                    <FiMail className="h-5 w-5" />
+                  </span>
+                  <div>
+                    <p className="text-xs uppercase tracking-[0.2em] text-zinc-400">
+                      {t.contact.emailLabel}
+                    </p>
+                    <p className="text-sm font-semibold text-zinc-900">{email}</p>
+                  </div>
+                </a>
+                <a
+                  href={whatsappHref}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="group flex items-center gap-4 rounded-2xl border border-zinc-200 bg-white px-4 py-4 transition hover:border-zinc-300 hover:bg-zinc-50"
+                >
+                  <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-emerald-400 text-zinc-900">
+                    <SiWhatsapp className="h-5 w-5" />
+                  </span>
+                  <div>
+                    <p className="text-xs uppercase tracking-[0.2em] text-zinc-400">
+                      {t.contact.whatsappLabel}
+                    </p>
+                    <p className="text-sm font-semibold text-zinc-900">+213 779 81 60 76</p>
+                  </div>
+                </a>
+              </div>
+              <div className="flex flex-wrap items-center justify-center gap-3">
+                {socialLinks.map(({ label, href, icon: Icon }) => (
                   <a
-                    href={emailHref}
+                    key={label}
+                    href={href}
                     target="_blank"
                     rel="noreferrer"
-                    className="group flex items-center gap-4 rounded-2xl border border-zinc-200 bg-white px-4 py-4 transition hover:border-zinc-300 hover:bg-zinc-50"
+                    className="flex items-center gap-2 rounded-full border border-zinc-200 bg-white px-4 py-2 text-xs font-semibold uppercase tracking-[0.2em] text-zinc-600 transition hover:border-zinc-300 hover:bg-zinc-50 hover:text-zinc-900"
                   >
-                    <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-zinc-900 text-white">
-                      <FiMail className="h-5 w-5" />
-                    </span>
-                    <div>
-                      <p className="text-xs uppercase tracking-[0.2em] text-zinc-400">Email</p>
-                      <p className="text-sm font-semibold text-zinc-900">{email}</p>
-                    </div>
+                    <Icon className="h-4 w-4" />
+                    {label}
                   </a>
-                  <a
-                    href={whatsappHref}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="group flex items-center gap-4 rounded-2xl border border-zinc-200 bg-white px-4 py-4 transition hover:border-zinc-300 hover:bg-zinc-50"
-                  >
-                    <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-emerald-400 text-zinc-900">
-                      <SiWhatsapp className="h-5 w-5" />
-                    </span>
-                    <div>
-                      <p className="text-xs uppercase tracking-[0.2em] text-zinc-400">WhatsApp</p>
-                      <p className="text-sm font-semibold text-zinc-900">+213 779 81 60 76</p>
-                    </div>
-                  </a>
-                </div>
-                <div className="flex flex-wrap items-center justify-center gap-3">
-                  {socialLinks.map(({ label, href, icon: Icon }) => (
-                    <a
-                      key={label}
-                      href={href}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="flex items-center gap-2 rounded-full border border-zinc-200 bg-white px-4 py-2 text-xs font-semibold uppercase tracking-[0.2em] text-zinc-600 transition hover:border-zinc-300 hover:bg-zinc-50 hover:text-zinc-900"
-                    >
-                      <Icon className="h-4 w-4" />
-                      {label}
-                    </a>
-                  ))}
-                </div>
-             </div>
+                ))}
+              </div>
+            </div>
           </section>
-
         </div>
       </main>
 
@@ -641,14 +577,16 @@ export default function Home() {
           <div
             role="dialog"
             aria-modal="true"
-            aria-label={`${currentProject.title} gallery`}
+            aria-label={interpolate(t.projects.openGallery, {
+              title: currentProject.title,
+            })}
             className="relative w-full max-w-5xl rounded-3xl bg-white p-4 shadow-2xl"
             onClick={(event) => event.stopPropagation()}
           >
             <div className="flex items-center justify-between gap-4 px-2 pt-2">
               <div>
                 <p className="text-xs uppercase tracking-[0.25em] text-zinc-400">
-                  Gallery
+                  {t.projects.gallery}
                 </p>
                 <h3 className="text-lg font-semibold text-zinc-900">
                   {currentProject.title}
@@ -659,7 +597,7 @@ export default function Home() {
                 onClick={() => setActiveGallery(null)}
                 className="rounded-full border border-zinc-200 px-4 py-2 text-xs font-semibold uppercase tracking-[0.2em] text-zinc-500 transition hover:border-zinc-300 hover:text-zinc-900"
               >
-                Close
+                {t.projects.close}
               </button>
             </div>
             <div className="relative mt-4 h-[60vh] w-full overflow-hidden rounded-2xl bg-zinc-50">
@@ -687,7 +625,7 @@ export default function Home() {
                       ? "ring-2 ring-zinc-900"
                       : "ring-1 ring-zinc-200 hover:ring-zinc-300"
                   }`}
-                  aria-label={`View ${image.alt}`}
+                  aria-label={interpolate(t.projects.viewImage, { alt: image.alt })}
                 >
                   <Image
                     src={image.src}
